@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking on AI - Campaign Impact Calculator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #0c0f17; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: #161b26; border: 1px solid #2d3748; border-radius: 20px; width: 100%; max-width: 460px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        
+        .badge { display: inline-block; background: rgba(0, 243, 255, 0.1); color: #00f3ff; border: 1px solid rgba(0, 243, 255, 0.3); padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+        h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+        p.sub { font-size: 13px; color: #94a3b8; margin-bottom: 28px; }
+
+        .slider-group { margin-bottom: 24px; }
+        .slider-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #cbd5e1; }
+        .slider-val { color: #ccff00; font-family: monospace; font-size: 14px; }
+        
+        input[type=range] { width: 100%; height: 6px; background: #2d3748; border-radius: 5px; outline: none; -webkit-appearance: none; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #00f3ff; cursor: pointer; box-shadow: 0 0 10px #00f3ff; }
+
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #2d3748; }
+        .metric-box { background: #0c0f17; border: 1px solid #2d3748; border-radius: 12px; padding: 16px; text-align: center; }
+        .metric-label { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .metric-num { font-size: 22px; font-weight: 800; color: #00f3ff; font-family: monospace; }
+        .metric-num.highlight { color: #ccff00; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="badge">RANKING ON AI // OPS TOOL</span>
+    <h1>Campaign Impact Calculator</h1>
+    <p class="sub">Adjust campaign inputs to estimate monthly reach and saved hours.</p>
+
+    <div class="slider-group">
+        <div class="slider-header">
+            <span>Target Media Outlets / Pitches</span>
+            <span class="slider-val" id="outletsVal">15</span>
+        </div>
+        <input type="range" id="outlets" min="5" max="50" value="15" oninput="calculate()">
+    </div>
+
+    <div class="slider-group">
+        <div class="slider-header">
+            <span>Weekly Content Pieces</span>
+            <span class="slider-val" id="contentVal">4</span>
+        </div>
+        <input type="range" id="content" min="1" max="15" value="4" oninput="calculate()">
+    </div>
+
+    <div class="results-grid">
+        <div class="metric-box">
+            <div class="metric-label">Est. Media Impressions</div>
+            <div class="metric-num" id="impressions">45.0K</div>
+        </div>
+        <div class="metric-box">
+            <div class="metric-label">Client Hours Saved / Mo</div>
+            <div class="metric-num highlight" id="hoursSaved">18 hrs</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const outlets = parseInt(document.getElementById('outlets').value);
+        const content = parseInt(document.getElementById('content').value);
+
+        document.getElementById('outletsVal').textContent = outlets;
+        document.getElementById('contentVal').textContent = content;
+
+        // Fun impact math
+        const estImpressions = ((outlets * 2.5) + (content * 1.8)).toFixed(1);
+        const savedHours = Math.round((outlets * 0.8) + (content * 1.5));
+
+        document.getElementById('impressions').textContent = estImpressions + 'K';
+        document.getElementById('hoursSaved').textContent = savedHours + ' hrs';
+    }
+</script>
+
+</body>
+</html>
